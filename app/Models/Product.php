@@ -12,5 +12,12 @@ class Product extends Model
     protected $fillable = [
         'name',
         'price',
+        'sku',
+        'category_id',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

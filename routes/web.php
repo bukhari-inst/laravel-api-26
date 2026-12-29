@@ -2,9 +2,13 @@
 
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\CategoriesController;
 use Illuminate\Support\Facades\Route;
 
-Route::resource('products', ProductsController::class);
+Route::name('web.')->group(function () {
+    Route::resource('products', ProductsController::class);
+    Route::resource('categories', CategoriesController::class);
+});
 
 Route::get('/product', [
     ProductController::class,
@@ -27,6 +31,6 @@ Route::get('/hello', function () {
 // Route::put('/product/{id}', function () {});
 // Route::post('/product', function () {});
 
-Route::get('/product/{id}/edit', function ($id) {
-    return 'Form edit produk #' . $id;
-})->name('products.edit');
+// Route::get('/product/{id}/edit', function ($id) {
+//     return 'Form edit produk #' . $id;
+// })->name('products.edit');

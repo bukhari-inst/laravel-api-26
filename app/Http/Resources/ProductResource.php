@@ -14,6 +14,21 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'sku' => $this->sku,
+            'category' => $this->category?->name,
+            'category_id' => $this->category_id,
+            'price' => $this->price,
+            'price_format' => 'Rp ' . number_format(
+                $this->price,
+                0,
+                ',',
+                '.'
+            ),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
     }
 }
