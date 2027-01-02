@@ -45,7 +45,10 @@ class ProductsController extends Controller
 
     public function show(string $id)
     {
-        return response()->json(Product::with('category')->findOrFail($id));
+        $data = Product::with('category')->findOrFail($id);
+
+        return response()->json(['data' => $data], 200);
+        // return new ProductResource(Product::with('category')->findOrFail($id));
     }
 
     public function update(Request $request, string $id)
